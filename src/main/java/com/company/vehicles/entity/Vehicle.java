@@ -35,10 +35,15 @@ public Vehicle() {
         dto.stock = this.stock;
         return dto;
     }
-    //id obligatorio
-    //stock ser un valor entero mayor o igual a cero
-    //uso en actualizacion de stock
+    
     public VehicleRequestDto toRequestDto() {
+        if (this.id <= 0) {
+            throw new IllegalArgumentException("El id es obligatorio y debe ser mayor a cero");
+        }
+        if (this.stock < 0) {
+            throw new IllegalArgumentException("El stock debe ser un valor entero mayor o igual a cero");
+        }
+        
         VehicleRequestDto dto = new VehicleRequestDto();
         dto.id = this.id;
         dto.stock = this.stock;
